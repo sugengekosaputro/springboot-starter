@@ -1,0 +1,4 @@
+interface:
+  display_name: "Starter Auth Security"
+  short_description: "Work on auth and JWT flows safely"
+  default_prompt: "Use $starter-auth-security to make a safe auth or authorization change in this starter project."

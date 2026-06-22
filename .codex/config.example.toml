@@ -1,0 +1,51 @@
+# Copy this file to .codex/config.toml and replace /path/to/springboot-starter
+# with the absolute path to your local checkout.
+
+[mcp_servers.context7]
+enabled = true
+required = false
+url = "https://mcp.context7.com/mcp"
+
+[mcp_servers.filesystem]
+enabled = true
+required = false
+command = "npx"
+args = ["-y", "@modelcontextprotocol/server-filesystem", "/path/to/springboot-starter"]
+default_tools_approval_mode = "prompt"
+
+[mcp_servers.git]
+enabled = false
+required = false
+command = "uvx"
+args = ["mcp-server-git", "--repository", "/path/to/springboot-starter"]
+default_tools_approval_mode = "prompt"
+
+[mcp_servers.github]
+enabled = false
+required = false
+command = "sh"
+args = ["-lc", "if [ -f .env.mcp ]; then set -a; . ./.env.mcp; set +a; fi; exec docker run -i --rm -e GITHUB_PERSONAL_ACCESS_TOKEN ghcr.io/github/github-mcp-server"]
+env_vars = ["GITHUB_PERSONAL_ACCESS_TOKEN"]
+cwd = "/path/to/springboot-starter"
+startup_timeout_sec = 90
+default_tools_approval_mode = "prompt"
+
+[mcp_servers.postgres]
+enabled = true
+required = false
+command = "sh"
+args = ["-lc", "if [ -f .env.mcp ]; then set -a; . ./.env.mcp; set +a; fi; exec /path/to/springboot-starter/.mcp-cache/runtime/node_modules/.bin/mcp-server-postgres \"$POSTGRES_URL\""]
+env_vars = ["POSTGRES_URL"]
+cwd = "/path/to/springboot-starter"
+startup_timeout_sec = 90
+default_tools_approval_mode = "prompt"
+
+[mcp_servers.postman]
+enabled = true
+required = false
+command = "sh"
+args = ["-lc", "if [ -f .env.mcp ]; then set -a; . ./.env.mcp; set +a; fi; exec /path/to/springboot-starter/.mcp-cache/runtime/node_modules/.bin/postman-mcp-server"]
+env_vars = ["POSTMAN_API_KEY"]
+cwd = "/path/to/springboot-starter"
+startup_timeout_sec = 90
+default_tools_approval_mode = "prompt"

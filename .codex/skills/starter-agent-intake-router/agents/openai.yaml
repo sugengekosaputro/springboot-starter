@@ -1,0 +1,4 @@
+interface:
+  display_name: "Pilih Jalur Kerja (Work Router)"
+  short_description: "Pilih skill dan alat bantu repo"
+  default_prompt: "Use $starter-agent-intake-router untuk cek awal / intake, lalu pilih skill dan alat bantu MCP/lokal yang tepat."

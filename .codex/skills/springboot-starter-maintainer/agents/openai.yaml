@@ -1,0 +1,4 @@
+interface:
+  display_name: "Spring Boot Starter Maintainer"
+  short_description: "Maintain this Spring Boot starter repo"
+  default_prompt: "Use $springboot-starter-maintainer to make a safe change in this Spring Boot starter project."

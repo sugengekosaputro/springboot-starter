@@ -1,0 +1,4 @@
+interface:
+  display_name: "Starter Flyway PostgreSQL"
+  short_description: "Manage PostgreSQL and Flyway safely"
+  default_prompt: "Use $starter-flyway-postgres to plan and implement a database migration in this starter project."

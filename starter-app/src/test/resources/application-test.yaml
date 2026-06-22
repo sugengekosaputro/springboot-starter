@@ -1,0 +1,19 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://${TEST_DB_HOST:localhost}:${TEST_DB_PORT:5432}/${TEST_DB_NAME:starter_test}
+    driver-class-name: org.postgresql.Driver
+    username: ${TEST_DB_USERNAME:postgres}
+    password: ${TEST_DB_PASSWORD:}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+
+app:
+  security:
+    jwt:
+      issuer: springboot-starter
+      secret: ${APP_JWT_SECRET:test-development-secret-key-with-at-least-256-bits}
+      access-token-ttl: ${APP_JWT_ACCESS_TOKEN_TTL:15m}
+      refresh-token-ttl: ${APP_JWT_REFRESH_TOKEN_TTL:7d}
