@@ -8,7 +8,6 @@ Project config loads only when Codex trusts this project.
 - `context7`: streamable HTTP server at `https://mcp.context7.com/mcp`.
 - `filesystem`: local stdio server restricted to `/Users/mypro/gengs/ai-research/springboot-starter`.
 - `postgres`: local stdio server backed by `.mcp-cache/runtime` and `POSTGRES_URL` from `.env.mcp`.
-- `postman`: local stdio server backed by `.mcp-cache/runtime` and `POSTMAN_API_KEY` from `.env.mcp`.
 
 All servers are optional (`required = false`) so Codex can still start if a dependency is unavailable.
 The filesystem server uses `default_tools_approval_mode = "prompt"` because it can access repository files.
@@ -36,12 +35,11 @@ Expected state:
 - `context7` is enabled.
 - `filesystem` is enabled.
 - `postgres` is enabled.
-- `postman` is enabled.
 - `git` and `github` are present but disabled.
 
 If Codex does not show project-scoped servers, make sure the project is trusted and run the command from `/Users/mypro/gengs/ai-research/springboot-starter`.
 The first Codex session that starts an `npx`-backed server may need network access to download its package.
-For Postman and PostgreSQL, this repo uses a local ignored runtime folder instead of `npx` at startup.
+For PostgreSQL, this repo uses a local ignored runtime folder instead of `npx` at startup.
 
 ## Optional MCP Environment File
 
@@ -133,27 +131,22 @@ codex -c mcp_servers.postgres.enabled=true
 
 The configured command sources `.env.mcp`, then passes `POSTGRES_URL` to `.mcp-cache/runtime/node_modules/.bin/mcp-server-postgres` without storing a real database URL in the repo.
 
-## Enable Postman MCP
+## Postman Import Workflow
 
-Prerequisites:
-
-```bash
-node --version
-npm --version
-export POSTMAN_API_KEY=your_key_here
-npm install --prefix .mcp-cache/runtime @postman/postman-mcp-server@2.9.1
-```
-
-Then set `enabled = true` under `[mcp_servers.postman]` in `.codex/config.toml` and verify:
+Postman MCP is not part of the default workflow. Codex maintains local importable artifacts instead:
 
 ```bash
-codex mcp list
+python3 scripts/generate_api_client_artifacts.py
 ```
 
-For a one-off Codex session without editing the file:
+Import these files in the Postman app:
 
-```bash
-codex -c mcp_servers.postman.enabled=true
-```
+- `api-collections/postman/spring-boot-starter.postman_collection.json`
+- `api-collections/postman/environments/spring-boot-starter-local.postman_environment.json`
+- `api-collections/postman/environments/spring-boot-starter-dev.postman_environment.json`
+- `api-collections/postman/environments/spring-boot-starter-staging.postman_environment.json`
 
-The configured server sources `.env.mcp`, then runs `.mcp-cache/runtime/node_modules/.bin/postman-mcp-server` with `POSTMAN_API_KEY` in the runtime environment.
+The one-time sanitized Postman cloud snapshot is archived under `api-collections/postman/archive/2026-06-23/`.
+For endpoint changes, update `api-collections/manifest.json`, regenerate artifacts, and import the generated files again.
+
+Use Postman MCP only when the user explicitly asks to restore, compare, or sync with Postman cloud.

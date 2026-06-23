@@ -21,10 +21,11 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.springboot.starter.auth.client.CurrentUser;
+import com.springboot.starter.user.client.UserCommandClient;
+import com.springboot.starter.user.client.UserQueryClient;
 import com.springboot.starter.user.client.UserSearchCriteria;
 import com.springboot.starter.user.client.UserView;
 import com.springboot.starter.user.client.Role;
-import com.springboot.starter.user.client.UserClient;
 import com.springboot.starter.shared.pagination.PageResponse;
 import com.springboot.starter.shared.response.ApiResponse;
 
@@ -35,7 +36,8 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public class UserController {
 
-	private final UserClient userService;
+	private final UserCommandClient userCommandClient;
+	private final UserQueryClient userQueryClient;
 
 	@GetMapping
 	@PreAuthorize("hasRole('ADMIN')")
@@ -48,7 +50,7 @@ public class UserController {
 			@RequestParam(required = false) Role role,
 			@RequestParam(required = false) Boolean active
 	) {
-		Page<UserView> users = userService.search(new UserSearchCriteria(keyword, role, active), page, size, sort, direction);
+		Page<UserView> users = userQueryClient.search(new UserSearchCriteria(keyword, role, active), page, size, sort, direction);
 		return ApiResponse.success("Users retrieved", PageResponse.from(users));
 	}
 
@@ -57,13 +59,13 @@ public class UserController {
 			@PathVariable UUID id,
 			@AuthenticationPrincipal CurrentUser actor
 	) {
-		return ApiResponse.success("User retrieved", userService.get(id, actor));
+		return ApiResponse.success("User retrieved", userQueryClient.get(id, actor));
 	}
 
 	@PostMapping
 	@PreAuthorize("hasRole('ADMIN')")
 	public ResponseEntity<ApiResponse<UserView>> create(@Valid @RequestBody CreateUserRequest request) {
-		UserView user = userService.create(request.toCommand());
+		UserView user = userCommandClient.create(request.toCommand());
 		return ResponseEntity
 				.created(URI.create("/api/v1/users/" + user.id()))
 				.body(ApiResponse.success("User created", user));
@@ -75,7 +77,7 @@ public class UserController {
 			@AuthenticationPrincipal CurrentUser actor,
 			@Valid @RequestBody UpdateUserRequest request
 	) {
-		return ApiResponse.success("User updated", userService.update(id, request.toCommand(), actor));
+		return ApiResponse.success("User updated", userCommandClient.update(id, request.toCommand(), actor));
 	}
 
 	@PatchMapping("/{id}")
@@ -84,7 +86,7 @@ public class UserController {
 			@AuthenticationPrincipal CurrentUser actor,
 			@Valid @RequestBody UpdateUserRequest request
 	) {
-		return ApiResponse.success("User updated", userService.update(id, request.toCommand(), actor));
+		return ApiResponse.success("User updated", userCommandClient.update(id, request.toCommand(), actor));
 	}
 
 	@DeleteMapping("/{id}")
@@ -93,7 +95,7 @@ public class UserController {
 			@PathVariable UUID id,
 			@AuthenticationPrincipal CurrentUser actor
 	) {
-		userService.softDelete(id, actor);
+		userCommandClient.softDelete(id, actor);
 		return ApiResponse.success("User deleted", null);
 	}
 

@@ -33,7 +33,7 @@ Do not commit secrets, local credentials, or machine-specific paths. Use environ
 
 Copy `.env.example` to `.env` for Spring Boot application runtime variables only. The base `starter-app/src/main/resources/application.yaml` imports `optional:file:.env[.properties]`, so app variables such as `DB_*`, `TEST_DB_*`, and `APP_JWT_*` belong there.
 
-Copy `.env.mcp.example` to `.env.mcp` for Codex/MCP credentials only. MCP variables such as `POSTGRES_URL`, `POSTMAN_API_KEY`, and external access tokens must not be used as Spring Boot application configuration.
+Copy `.env.mcp.example` to `.env.mcp` for Codex/MCP credentials only. MCP variables such as `POSTGRES_URL` and external access tokens must not be used as Spring Boot application configuration.
 
 Keep the active Spring Boot profile explicit in the run command or IDE configuration. Do not put `SPRING_PROFILES_ACTIVE` or `spring.profiles.active` in `.env`; use commands such as `-Dspring-boot.run.profiles=local` instead.
 
@@ -45,9 +45,10 @@ This repo includes project-local Codex skills under `.codex/skills`. Pakai label
 - Perubahan Aplikasi: `springboot-starter-maintainer` untuk general repo work.
 - Database & Migrasi: `starter-flyway-postgres` untuk PostgreSQL/Flyway/schema changes.
 - Login & Akses: `starter-auth-security` untuk authentication atau authorization changes.
+- Artefak API Collections: `starter-api-collections-artifacts` untuk curl, Postman import collection/environment, manifest request, dan API smoke artifacts lokal.
 
 ## Cek Awal / Intake Agent
 
 Mulai setiap task broad atau unclear dengan membaca requirement dan mengidentifikasi skill serta alat bantu MCP/lokal yang relevan sebelum planning atau editing. Pakai Pilih Jalur Kerja (`starter-agent-intake-router`) saat user meminta requirement analysis, feature work, debugging, migration, auth/security changes, build/test/run workflows, API testing workflows, skill/tool selection, atau task lain yang implementation path-nya belum jelas.
 
-Untuk task large, ambiguous, schema-changing, security-sensitive, atau cross-module, buat rencana singkat sebelum implementation. Untuk task kecil dan jelas, pilih skill/tool yang tepat lalu lanjut langsung. Jika MCP relevan tidak terkonfigurasi atau credentials tidak tersedia, fallback ke local file inspection, local commands, focused tests, atau jelaskan blocker.
+Untuk task large, ambiguous, schema-changing, security-sensitive, atau cross-module, buat rencana singkat sebelum implementation. Untuk task kecil dan jelas, pilih skill/tool yang tepat lalu lanjut langsung. Untuk curl/Postman/API smoke, pakai artefak lokal di `api-collections/` dan generator `scripts/generate_api_client_artifacts.py`; jangan pakai Postman MCP kecuali user eksplisit meminta restore atau sync dari Postman cloud. Jika MCP relevan tidak terkonfigurasi atau credentials tidak tersedia, fallback ke local file inspection, local commands, focused tests, atau jelaskan blocker.

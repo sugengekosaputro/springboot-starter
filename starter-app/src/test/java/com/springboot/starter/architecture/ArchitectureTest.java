@@ -16,6 +16,7 @@ class ArchitectureTest {
 	private static final String[] IMPLEMENTATION_PACKAGES = {
 			"..controller..",
 			"..service..",
+			"..usecase..",
 			"..entity..",
 			"..repository.."
 	};
@@ -23,6 +24,7 @@ class ArchitectureTest {
 	private static final String[] AUTH_IMPLEMENTATION_PACKAGES = {
 			"..auth.controller..",
 			"..auth.service..",
+			"..auth.usecase..",
 			"..auth.entity..",
 			"..auth.repository..",
 			"..auth.config.."
@@ -31,6 +33,7 @@ class ArchitectureTest {
 	private static final String[] USER_IMPLEMENTATION_PACKAGES = {
 			"..user.controller..",
 			"..user.service..",
+			"..user.usecase..",
 			"..user.entity..",
 			"..user.repository.."
 	};
@@ -38,11 +41,13 @@ class ArchitectureTest {
 	private static final String[] MODULE_IMPLEMENTATION_PACKAGES = {
 			"..auth.controller..",
 			"..auth.service..",
+			"..auth.usecase..",
 			"..auth.entity..",
 			"..auth.repository..",
 			"..auth.config..",
 			"..user.controller..",
 			"..user.service..",
+			"..user.usecase..",
 			"..user.entity..",
 			"..user.repository.."
 	};

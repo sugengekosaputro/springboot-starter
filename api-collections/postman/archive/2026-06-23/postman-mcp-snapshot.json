@@ -1,0 +1,36 @@
+{
+  "date": "2026-06-23",
+  "capturedWith": "Postman MCP read-only tools",
+  "sanitization": "No Postman API keys, live bearer tokens, or database credentials are stored. Environment values are local sample workflow values.",
+  "workspace": {
+    "id": "7dea0470-c34d-49f1-a0c4-3f2fd5941d26",
+    "name": "Personal Workspace",
+    "type": "personal"
+  },
+  "collection": {
+    "id": "88da0ebf-53bd-4cf2-84e6-6480fee94139",
+    "uid": "35960612-88da0ebf-53bd-4cf2-84e6-6480fee94139",
+    "name": "Spring Boot Starter",
+    "createdAt": "2026-06-22T03:28:24.000Z",
+    "updatedAt": "2026-06-22T08:59:18.000Z"
+  },
+  "environments": [
+    {
+      "id": "7ecbac87-1e6e-460f-963b-da6b69febed8",
+      "uid": "35960612-7ecbac87-1e6e-460f-963b-da6b69febed8",
+      "name": "Spring Boot Starter - Local"
+    },
+    {
+      "id": "64c2d1c8-f098-4288-9912-70ceec85e6a6",
+      "uid": "35960612-64c2d1c8-f098-4288-9912-70ceec85e6a6",
+      "name": "Spring Boot Starter - Dev"
+    },
+    {
+      "id": "3ed6b435-4832-4829-b1e0-d721bb260a09",
+      "uid": "35960612-3ed6b435-4832-4829-b1e0-d721bb260a09",
+      "name": "Spring Boot Starter - Staging"
+    }
+  ],
+  "specs": [],
+  "mocks": []
+}

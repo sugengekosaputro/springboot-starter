@@ -13,7 +13,7 @@ Pakai panduan pilih skill ini setelah cek awal / intake. Pilih set terkecil yang
 | Repo and file inspection, local validation, Maven commands | Filesystem/local shell | Prioritaskan `rg`, targeted reads, dan command tersempit yang bermakna. |
 | Database state, schema, or data inspection | PostgreSQL MCP if configured; otherwise `psql`, migrations, repositories, or tests | Jelaskan blocker jika credentials atau server access tidak tersedia. |
 | MCP credentials or tool environment setup | `.env.mcp` and relevant MCP tool | Jangan ambil MCP credentials dari `.env`; `.env` hanya untuk Spring Boot app runtime. |
-| API collections, mocks, examples, or smoke workflows | Postman MCP if configured | Jika MCP tidak tersedia, fallback ke collection JSON lokal atau documented requests. |
+| API collections, curl examples, Postman import files, or smoke workflows | Artefak API Collections (`starter-api-collections-artifacts`) | Gunakan manifest dan generator lokal. Postman MCP hanya untuk restore/compare/sync cloud jika user eksplisit meminta. |
 
 ## Alias Skill
 
@@ -23,6 +23,7 @@ Pakai panduan pilih skill ini setelah cek awal / intake. Pilih set terkecil yang
 | Perubahan Aplikasi | `springboot-starter-maintainer` |
 | Database & Migrasi | `starter-flyway-postgres` |
 | Login & Akses | `starter-auth-security` |
+| Artefak API Collections | `starter-api-collections-artifacts` |
 
 ## Keputusan Default
 

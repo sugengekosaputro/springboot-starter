@@ -1,0 +1,826 @@
+{
+  "collection": {
+    "name": "Spring Boot Starter",
+    "description": "# Spring Boot Starter API\n\nLocal Postman collection for Spring Boot Starter authentication, user management, and authorization smoke flows. Update the source in `api-collections/manifest.json`, then regenerate with `python3 scripts/generate_api_client_artifacts.py`.\n\n## Local Dummy Users\n\n| Email | Password | Role |\n| --- | --- | --- |\n| admin.demo@example.com | Password123! | ADMIN |\n| user.one@example.com | Password123! | USER |\n| user.two@example.com | Password123! | USER |\n\n## Suggested Smoke Order\n\n1. Sign in as Admin\n2. Get Current Profile\n3. Refresh Access Token\n4. Refresh with Rotated Token (401)\n5. Create Standard User\n6. Search Users\n7. Get User by ID\n8. Replace User\n9. Update User Partially\n10. Sign in as Standard User\n11. Run Authorization Checks\n12. Sign out Current Session\n\nChange Password (Manual) is skipped by default. Set `runManualChangePassword=true` only when intentionally changing the admin sample password.",
+    "authTokenVariable": "accessToken",
+    "exportedAt": "2026-06-23T00:00:00Z",
+    "variables": [
+      {
+        "key": "runManualChangePassword",
+        "value": "false",
+        "type": "string"
+      }
+    ]
+  },
+  "curl": {
+    "exportVariables": [
+      "baseUrl",
+      "adminEmail",
+      "adminPassword",
+      "newAdminPassword",
+      "testUserEmail",
+      "testUserFullName",
+      "testUserPassword",
+      "accessToken",
+      "refreshToken",
+      "oldRefreshToken",
+      "adminUserId",
+      "userId",
+      "userAccessToken",
+      "runManualChangePassword"
+    ]
+  },
+  "environments": [
+    {
+      "name": "Spring Boot Starter - Local",
+      "file": "spring-boot-starter-local.postman_environment.json",
+      "values": [
+        {
+          "enabled": true,
+          "key": "baseUrl",
+          "value": "http://localhost:8080",
+          "type": "default"
+        },
+        {
+          "enabled": true,
+          "key": "adminEmail",
+          "value": "admin.demo@example.com",
+          "type": "default"
+        },
+        {
+          "enabled": true,
+          "key": "testUserEmail",
+          "value": "user.one@example.com",
+          "type": "default"
+        },
+        {
+          "enabled": true,
+          "key": "testUserFullName",
+          "value": "User One",
+          "type": "default"
+        },
+        {
+          "enabled": true,
+          "key": "adminPassword",
+          "value": "Password123!",
+          "type": "secret"
+        },
+        {
+          "enabled": true,
+          "key": "newAdminPassword",
+          "value": "newAdminPass123",
+          "type": "secret"
+        },
+        {
+          "enabled": true,
+          "key": "testUserPassword",
+          "value": "Password123!",
+          "type": "secret"
+        },
+        {
+          "enabled": true,
+          "key": "accessToken",
+          "value": "",
+          "type": "default"
+        },
+        {
+          "enabled": true,
+          "key": "refreshToken",
+          "value": "",
+          "type": "default"
+        },
+        {
+          "enabled": true,
+          "key": "oldRefreshToken",
+          "value": "",
+          "type": "default"
+        },
+        {
+          "enabled": true,
+          "key": "adminUserId",
+          "value": "",
+          "type": "default"
+        },
+        {
+          "enabled": true,
+          "key": "userId",
+          "value": "",
+          "type": "default"
+        },
+        {
+          "enabled": true,
+          "key": "userAccessToken",
+          "value": "",
+          "type": "default"
+        },
+        {
+          "enabled": true,
+          "key": "runManualChangePassword",
+          "value": "false",
+          "type": "default"
+        }
+      ]
+    },
+    {
+      "name": "Spring Boot Starter - Dev",
+      "file": "spring-boot-starter-dev.postman_environment.json",
+      "values": [
+        {
+          "enabled": true,
+          "key": "baseUrl",
+          "value": "http://localhost:8081",
+          "type": "default"
+        },
+        {
+          "enabled": true,
+          "key": "adminEmail",
+          "value": "admin.demo@example.com",
+          "type": "default"
+        },
+        {
+          "enabled": true,
+          "key": "testUserEmail",
+          "value": "user.one@example.com",
+          "type": "default"
+        },
+        {
+          "enabled": true,
+          "key": "testUserFullName",
+          "value": "User One",
+          "type": "default"
+        },
+        {
+          "enabled": true,
+          "key": "adminPassword",
+          "value": "Password123!",
+          "type": "secret"
+        },
+        {
+          "enabled": true,
+          "key": "newAdminPassword",
+          "value": "newAdminPass123",
+          "type": "secret"
+        },
+        {
+          "enabled": true,
+          "key": "testUserPassword",
+          "value": "Password123!",
+          "type": "secret"
+        },
+        {
+          "enabled": true,
+          "key": "accessToken",
+          "value": "",
+          "type": "default"
+        },
+        {
+          "enabled": true,
+          "key": "refreshToken",
+          "value": "",
+          "type": "default"
+        },
+        {
+          "enabled": true,
+          "key": "oldRefreshToken",
+          "value": "",
+          "type": "default"
+        },
+        {
+          "enabled": true,
+          "key": "adminUserId",
+          "value": "",
+          "type": "default"
+        },
+        {
+          "enabled": true,
+          "key": "userId",
+          "value": "",
+          "type": "default"
+        },
+        {
+          "enabled": true,
+          "key": "userAccessToken",
+          "value": "",
+          "type": "default"
+        },
+        {
+          "enabled": true,
+          "key": "runManualChangePassword",
+          "value": "false",
+          "type": "default"
+        }
+      ]
+    },
+    {
+      "name": "Spring Boot Starter - Staging",
+      "file": "spring-boot-starter-staging.postman_environment.json",
+      "values": [
+        {
+          "enabled": true,
+          "key": "baseUrl",
+          "value": "http://localhost:8082",
+          "type": "default"
+        },
+        {
+          "enabled": true,
+          "key": "adminEmail",
+          "value": "admin.demo@example.com",
+          "type": "default"
+        },
+        {
+          "enabled": true,
+          "key": "testUserEmail",
+          "value": "user.one@example.com",
+          "type": "default"
+        },
+        {
+          "enabled": true,
+          "key": "testUserFullName",
+          "value": "User One",
+          "type": "default"
+        },
+        {
+          "enabled": true,
+          "key": "adminPassword",
+          "value": "Password123!",
+          "type": "secret"
+        },
+        {
+          "enabled": true,
+          "key": "newAdminPassword",
+          "value": "newAdminPass123",
+          "type": "secret"
+        },
+        {
+          "enabled": true,
+          "key": "testUserPassword",
+          "value": "Password123!",
+          "type": "secret"
+        },
+        {
+          "enabled": true,
+          "key": "accessToken",
+          "value": "",
+          "type": "default"
+        },
+        {
+          "enabled": true,
+          "key": "refreshToken",
+          "value": "",
+          "type": "default"
+        },
+        {
+          "enabled": true,
+          "key": "oldRefreshToken",
+          "value": "",
+          "type": "default"
+        },
+        {
+          "enabled": true,
+          "key": "adminUserId",
+          "value": "",
+          "type": "default"
+        },
+        {
+          "enabled": true,
+          "key": "userId",
+          "value": "",
+          "type": "default"
+        },
+        {
+          "enabled": true,
+          "key": "userAccessToken",
+          "value": "",
+          "type": "default"
+        },
+        {
+          "enabled": true,
+          "key": "runManualChangePassword",
+          "value": "false",
+          "type": "default"
+        }
+      ]
+    }
+  ],
+  "folders": [
+    {
+      "name": "Auth",
+      "description": "Sign-in, current profile, token refresh/rotation, logout, and manual password-change flows.",
+      "requests": [
+        {
+          "name": "Sign in as Admin",
+          "method": "POST",
+          "path": "/api/v1/auth/login",
+          "auth": "none",
+          "expectedStatus": 200,
+          "description": "Authenticates the local admin account and stores accessToken, refreshToken, and adminUserId for later requests.",
+          "body": {
+            "email": "{{adminEmail}}",
+            "password": "{{adminPassword}}"
+          },
+          "postman": {
+            "test": [
+              "pm.test(\"status is 200\", function () {",
+              "  pm.response.to.have.status(200);",
+              "});",
+              "",
+              "const response = pm.response.json();",
+              "",
+              "pm.test(\"login returns a bearer token pair\", function () {",
+              "  pm.expect(response.success).to.eql(true);",
+              "  pm.expect(response.data.tokenType).to.eql(\"Bearer\");",
+              "  pm.expect(response.data.accessToken).to.be.ok;",
+              "  pm.expect(response.data.refreshToken).to.be.ok;",
+              "});",
+              "",
+              "if (pm.response.code === 200 && response.data) {",
+              "  pm.environment.set(\"accessToken\", response.data.accessToken);",
+              "  pm.environment.set(\"refreshToken\", response.data.refreshToken);",
+              "  if (response.data.user && response.data.user.id) {",
+              "    pm.environment.set(\"adminUserId\", response.data.user.id);",
+              "  }",
+              "}"
+            ]
+          }
+        },
+        {
+          "name": "Get Current Profile",
+          "method": "GET",
+          "path": "/api/v1/auth/me",
+          "expectedStatus": 200,
+          "description": "Returns the profile for the active bearer token.",
+          "introducedAfterSnapshot": true,
+          "postman": {
+            "test": [
+              "pm.test(\"status is 200\", function () {",
+              "  pm.response.to.have.status(200);",
+              "});",
+              "",
+              "const response = pm.response.json();",
+              "",
+              "pm.test(\"current user profile is returned\", function () {",
+              "  pm.expect(response.success).to.eql(true);",
+              "  pm.expect(response.message).to.eql(\"Profile retrieved\");",
+              "  pm.expect(response.data).to.have.property(\"id\");",
+              "  pm.expect(response.data).to.have.property(\"email\");",
+              "});"
+            ]
+          }
+        },
+        {
+          "name": "Refresh Access Token",
+          "method": "POST",
+          "path": "/api/v1/auth/refresh",
+          "auth": "none",
+          "expectedStatus": 200,
+          "description": "Uses refreshToken to issue a new token pair and saves the previous refresh token as oldRefreshToken.",
+          "body": {
+            "refreshToken": "{{refreshToken}}"
+          },
+          "postman": {
+            "test": [
+              "pm.test(\"status is 200\", function () {",
+              "  pm.response.to.have.status(200);",
+              "});",
+              "",
+              "const previousRefreshToken = pm.environment.get(\"refreshToken\");",
+              "const response = pm.response.json();",
+              "",
+              "pm.test(\"refresh rotates the token pair\", function () {",
+              "  pm.expect(response.success).to.eql(true);",
+              "  pm.expect(response.data.accessToken).to.be.ok;",
+              "  pm.expect(response.data.refreshToken).to.be.ok;",
+              "  pm.expect(response.data.refreshToken).to.not.eql(previousRefreshToken);",
+              "});",
+              "",
+              "if (pm.response.code === 200 && response.data) {",
+              "  pm.environment.set(\"oldRefreshToken\", previousRefreshToken || \"\");",
+              "  pm.environment.set(\"accessToken\", response.data.accessToken);",
+              "  pm.environment.set(\"refreshToken\", response.data.refreshToken);",
+              "}"
+            ]
+          }
+        },
+        {
+          "name": "Refresh with Rotated Token (401)",
+          "method": "POST",
+          "path": "/api/v1/auth/refresh",
+          "auth": "none",
+          "expectedStatus": 401,
+          "description": "Confirms the previous refresh token cannot be reused after rotation.",
+          "body": {
+            "refreshToken": "{{oldRefreshToken}}"
+          },
+          "postman": {
+            "test": [
+              "pm.test(\"status is 401\", function () {",
+              "  pm.response.to.have.status(401);",
+              "});"
+            ]
+          }
+        },
+        {
+          "name": "Sign in as Standard User",
+          "method": "POST",
+          "path": "/api/v1/auth/login",
+          "auth": "none",
+          "expectedStatus": 200,
+          "description": "Authenticates testUserEmail and stores userAccessToken and userId for authorization checks.",
+          "body": {
+            "email": "{{testUserEmail}}",
+            "password": "{{testUserPassword}}"
+          },
+          "postman": {
+            "test": [
+              "pm.test(\"status is 200\", function () {",
+              "  pm.response.to.have.status(200);",
+              "});",
+              "",
+              "const response = pm.response.json();",
+              "",
+              "pm.test(\"created user login returns a bearer access token\", function () {",
+              "  pm.expect(response.success).to.eql(true);",
+              "  pm.expect(response.data.tokenType).to.eql(\"Bearer\");",
+              "  pm.expect(response.data.accessToken).to.be.ok;",
+              "});",
+              "",
+              "if (pm.response.code === 200 && response.data) {",
+              "  pm.environment.set(\"userAccessToken\", response.data.accessToken);",
+              "  if (response.data.user && response.data.user.id) {",
+              "    pm.environment.set(\"userId\", response.data.user.id);",
+              "  }",
+              "}"
+            ]
+          }
+        },
+        {
+          "name": "Sign out Current Session",
+          "method": "POST",
+          "path": "/api/v1/auth/logout",
+          "expectedStatus": 200,
+          "description": "Revokes the current admin access token and refresh token pair.",
+          "body": {
+            "refreshToken": "{{refreshToken}}"
+          },
+          "postman": {
+            "test": [
+              "pm.test(\"status is 200\", function () {",
+              "  pm.response.to.have.status(200);",
+              "});",
+              "",
+              "const response = pm.response.json();",
+              "",
+              "pm.test(\"logout succeeds\", function () {",
+              "  pm.expect(response.success).to.eql(true);",
+              "});"
+            ]
+          }
+        },
+        {
+          "name": "Change Password (Manual)",
+          "method": "POST",
+          "path": "/api/v1/auth/change-password",
+          "expectedStatus": 200,
+          "description": "Skipped by default in collection runs. Set runManualChangePassword=true only when intentionally changing the admin sample password.",
+          "body": {
+            "currentPassword": "{{adminPassword}}",
+            "newPassword": "{{newAdminPassword}}"
+          },
+          "postman": {
+            "prerequest": [
+              "if (pm.variables.get(\"runManualChangePassword\") !== \"true\") {",
+              "  pm.execution.skipRequest();",
+              "}"
+            ],
+            "test": [
+              "pm.test(\"status is 200\", function () {",
+              "  pm.response.to.have.status(200);",
+              "});",
+              "",
+              "const response = pm.response.json();",
+              "",
+              "pm.test(\"password change succeeds\", function () {",
+              "  pm.expect(response.success).to.eql(true);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Users",
+      "description": "Admin user-management requests for searching, creating, reading, replacing, partially updating, and deleting users.",
+      "requests": [
+        {
+          "name": "Search Users",
+          "method": "GET",
+          "path": "/api/v1/users",
+          "expectedStatus": 200,
+          "description": "Admin-only search across email and fullName with paging, sorting, role, and active filters.",
+          "query": [
+            {
+              "key": "page",
+              "value": "0"
+            },
+            {
+              "key": "size",
+              "value": "20"
+            },
+            {
+              "key": "sort",
+              "value": "email"
+            },
+            {
+              "key": "direction",
+              "value": "ASC"
+            },
+            {
+              "key": "keyword",
+              "value": "{{testUserEmail}}"
+            },
+            {
+              "key": "role",
+              "value": "USER"
+            },
+            {
+              "key": "active",
+              "value": "true"
+            }
+          ],
+          "postman": {
+            "test": [
+              "pm.test(\"status is 200\", function () {",
+              "  pm.response.to.have.status(200);",
+              "});",
+              "",
+              "const response = pm.response.json();",
+              "",
+              "pm.test(\"users are returned in a page wrapper\", function () {",
+              "  pm.expect(response.success).to.eql(true);",
+              "  pm.expect(response.data).to.have.property(\"content\");",
+              "  pm.expect(response.data).to.have.property(\"pagination\");",
+              "});"
+            ]
+          }
+        },
+        {
+          "name": "Create Standard User",
+          "method": "POST",
+          "path": "/api/v1/users",
+          "expectedStatus": 201,
+          "description": "Creates the standard test user from testUserEmail, testUserFullName, and testUserPassword, then stores userId.",
+          "body": {
+            "email": "{{testUserEmail}}",
+            "fullName": "{{testUserFullName}}",
+            "password": "{{testUserPassword}}",
+            "role": "USER",
+            "active": true
+          },
+          "postman": {
+            "test": [
+              "pm.test(\"status is 201\", function () {",
+              "  pm.response.to.have.status(201);",
+              "});",
+              "",
+              "const response = pm.response.json();",
+              "",
+              "pm.test(\"created user is returned\", function () {",
+              "  pm.expect(response.success).to.eql(true);",
+              "  pm.expect(response.data).to.have.property(\"id\");",
+              "  pm.expect(response.data).to.have.property(\"email\");",
+              "  pm.expect(response.data.role).to.eql(\"USER\");",
+              "});",
+              "",
+              "if (pm.response.code === 201 && response.data && response.data.id) {",
+              "  pm.environment.set(\"userId\", response.data.id);",
+              "}"
+            ]
+          }
+        },
+        {
+          "name": "Get User by ID",
+          "method": "GET",
+          "path": "/api/v1/users/{{userId}}",
+          "expectedStatus": 200,
+          "description": "Fetches userId as the current admin.",
+          "postman": {
+            "test": [
+              "pm.test(\"status is 200\", function () {",
+              "  pm.response.to.have.status(200);",
+              "});",
+              "",
+              "const response = pm.response.json();",
+              "",
+              "pm.test(\"requested user is returned\", function () {",
+              "  pm.expect(response.success).to.eql(true);",
+              "  pm.expect(response.data.id).to.eql(pm.environment.get(\"userId\"));",
+              "});"
+            ]
+          }
+        },
+        {
+          "name": "Replace User",
+          "method": "PUT",
+          "path": "/api/v1/users/{{userId}}",
+          "expectedStatus": 200,
+          "description": "Replaces editable fields for userId while keeping the user active.",
+          "body": {
+            "fullName": "User One Replaced",
+            "role": "USER",
+            "active": true
+          },
+          "postman": {
+            "test": [
+              "pm.test(\"status is 200\", function () {",
+              "  pm.response.to.have.status(200);",
+              "});",
+              "",
+              "const response = pm.response.json();",
+              "",
+              "pm.test(\"user is replaced\", function () {",
+              "  pm.expect(response.success).to.eql(true);",
+              "  pm.expect(response.data.role).to.eql(\"USER\");",
+              "  pm.expect(response.data.active).to.eql(true);",
+              "});"
+            ]
+          }
+        },
+        {
+          "name": "Update User Partially",
+          "method": "PATCH",
+          "path": "/api/v1/users/{{userId}}",
+          "expectedStatus": 200,
+          "description": "Updates only supplied fields for userId.",
+          "body": {
+            "fullName": "User One Patched"
+          },
+          "postman": {
+            "test": [
+              "pm.test(\"status is 200\", function () {",
+              "  pm.response.to.have.status(200);",
+              "});",
+              "",
+              "const response = pm.response.json();",
+              "",
+              "pm.test(\"user is patched\", function () {",
+              "  pm.expect(response.success).to.eql(true);",
+              "  pm.expect(response.data).to.have.property(\"id\");",
+              "  pm.expect(response.data).to.have.property(\"fullName\");",
+              "});"
+            ]
+          }
+        },
+        {
+          "name": "Delete User",
+          "method": "DELETE",
+          "path": "/api/v1/users/{{userId}}",
+          "expectedStatus": 200,
+          "description": "Soft-deletes userId as an admin.",
+          "postman": {
+            "test": [
+              "pm.test(\"status is 200\", function () {",
+              "  pm.response.to.have.status(200);",
+              "});",
+              "",
+              "const response = pm.response.json();",
+              "",
+              "pm.test(\"user is deleted\", function () {",
+              "  pm.expect(response.success).to.eql(true);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Authorization Checks",
+      "description": "Negative and owner/self checks that use the standard-user token from Sign in as Standard User.",
+      "requests": [
+        {
+          "name": "List Users without Token (401)",
+          "method": "GET",
+          "path": "/api/v1/users",
+          "auth": "none",
+          "expectedStatus": 401,
+          "description": "Verifies anonymous callers cannot search users.",
+          "postman": {
+            "test": [
+              "pm.test(\"status is 401\", function () {",
+              "  pm.response.to.have.status(401);",
+              "});"
+            ]
+          }
+        },
+        {
+          "name": "Search Users as Standard User (403)",
+          "method": "GET",
+          "path": "/api/v1/users",
+          "auth": "bearer:userAccessToken",
+          "expectedStatus": 403,
+          "description": "Verifies standard users cannot use the admin-only search endpoint.",
+          "postman": {
+            "test": [
+              "pm.test(\"status is 403\", function () {",
+              "  pm.response.to.have.status(403);",
+              "});"
+            ]
+          }
+        },
+        {
+          "name": "Get Admin User as Standard User (403)",
+          "method": "GET",
+          "path": "/api/v1/users/{{adminUserId}}",
+          "auth": "bearer:userAccessToken",
+          "expectedStatus": 403,
+          "description": "Verifies a standard user cannot read a different user's profile.",
+          "postman": {
+            "test": [
+              "pm.test(\"status is 403\", function () {",
+              "  pm.response.to.have.status(403);",
+              "});"
+            ]
+          }
+        },
+        {
+          "name": "Update Own Profile as Standard User (200)",
+          "method": "PATCH",
+          "path": "/api/v1/users/{{userId}}",
+          "auth": "bearer:userAccessToken",
+          "expectedStatus": 200,
+          "description": "Verifies a standard user can update their own profile fields.",
+          "body": {
+            "fullName": "User One Self Updated"
+          },
+          "postman": {
+            "test": [
+              "pm.test(\"status is 200\", function () {",
+              "  pm.response.to.have.status(200);",
+              "});",
+              "",
+              "const response = pm.response.json();",
+              "",
+              "pm.test(\"normal user can update self\", function () {",
+              "  pm.expect(response.success).to.eql(true);",
+              "  pm.expect(response.data.id).to.eql(pm.environment.get(\"userId\"));",
+              "});"
+            ]
+          }
+        },
+        {
+          "name": "Self-Promote as Standard User (403)",
+          "method": "PATCH",
+          "path": "/api/v1/users/{{userId}}",
+          "auth": "bearer:userAccessToken",
+          "expectedStatus": 403,
+          "description": "Verifies role changes are blocked for standard users updating themselves.",
+          "body": {
+            "role": "ADMIN"
+          },
+          "postman": {
+            "test": [
+              "pm.test(\"status is 403\", function () {",
+              "  pm.response.to.have.status(403);",
+              "});"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "archive": {
+    "date": "2026-06-23",
+    "capturedWith": "Postman MCP read-only tools",
+    "sanitization": "No Postman API keys, live bearer tokens, or database credentials are stored. Environment values are local sample workflow values.",
+    "workspace": {
+      "id": "7dea0470-c34d-49f1-a0c4-3f2fd5941d26",
+      "name": "Personal Workspace",
+      "type": "personal"
+    },
+    "collection": {
+      "id": "88da0ebf-53bd-4cf2-84e6-6480fee94139",
+      "uid": "35960612-88da0ebf-53bd-4cf2-84e6-6480fee94139",
+      "name": "Spring Boot Starter",
+      "createdAt": "2026-06-22T03:28:24.000Z",
+      "updatedAt": "2026-06-22T08:59:18.000Z"
+    },
+    "environments": [
+      {
+        "id": "7ecbac87-1e6e-460f-963b-da6b69febed8",
+        "uid": "35960612-7ecbac87-1e6e-460f-963b-da6b69febed8",
+        "name": "Spring Boot Starter - Local"
+      },
+      {
+        "id": "64c2d1c8-f098-4288-9912-70ceec85e6a6",
+        "uid": "35960612-64c2d1c8-f098-4288-9912-70ceec85e6a6",
+        "name": "Spring Boot Starter - Dev"
+      },
+      {
+        "id": "3ed6b435-4832-4829-b1e0-d721bb260a09",
+        "uid": "35960612-3ed6b435-4832-4829-b1e0-d721bb260a09",
+        "name": "Spring Boot Starter - Staging"
+      }
+    ],
+    "specs": [],
+    "mocks": []
+  }
+}

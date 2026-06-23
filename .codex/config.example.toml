@@ -39,13 +39,3 @@ env_vars = ["POSTGRES_URL"]
 cwd = "/path/to/springboot-starter"
 startup_timeout_sec = 90
 default_tools_approval_mode = "prompt"
-
-[mcp_servers.postman]
-enabled = true
-required = false
-command = "sh"
-args = ["-lc", "if [ -f .env.mcp ]; then set -a; . ./.env.mcp; set +a; fi; exec /path/to/springboot-starter/.mcp-cache/runtime/node_modules/.bin/postman-mcp-server"]
-env_vars = ["POSTMAN_API_KEY"]
-cwd = "/path/to/springboot-starter"
-startup_timeout_sec = 90
-default_tools_approval_mode = "prompt"

@@ -39,9 +39,10 @@ Pakai skill ini sebagai titik awal saat jalur kerja repo belum jelas. Jalankan c
 - Perubahan Aplikasi: `springboot-starter-maintainer`
 - Database & Migrasi: `starter-flyway-postgres`
 - Login & Akses: `starter-auth-security`
+- Artefak API Collections: `starter-api-collections-artifacts`
 
 ## Contoh Pilihan
 
 - "Tambah CRUD role dan integrasikan user": pakai Perubahan Aplikasi (`springboot-starter-maintainer`); tambahkan Database & Migrasi (`starter-flyway-postgres`) jika perlu table/entity/migration; pakai Login & Akses (`starter-auth-security`) karena role memengaruhi authorization dan user behavior.
 - "Ubah schema refresh token": pakai Database & Migrasi (`starter-flyway-postgres`) untuk persistence dan Login & Akses (`starter-auth-security`) untuk token behavior.
-- "Buat Postman collection untuk auth flow": pakai Login & Akses (`starter-auth-security`) untuk flow, lalu Postman MCP jika tersedia; jika tidak, buat/deskripsikan collection artifact lokal atau jelaskan blocker.
+- "Buat Postman collection untuk auth flow": pakai Login & Akses (`starter-auth-security`) untuk flow, lalu Artefak API Collections (`starter-api-collections-artifacts`) untuk manifest, curl, dan import file lokal.

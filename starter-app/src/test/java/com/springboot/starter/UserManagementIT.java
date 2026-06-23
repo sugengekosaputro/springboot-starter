@@ -27,7 +27,7 @@ import org.springframework.test.web.servlet.MvcResult;
 
 import com.springboot.starter.user.client.CreateUserCommand;
 import com.springboot.starter.user.client.Role;
-import com.springboot.starter.user.client.UserClient;
+import com.springboot.starter.user.client.UserCommandClient;
 import com.springboot.starter.user.client.UserView;
 
 import tools.jackson.databind.ObjectMapper;
@@ -47,7 +47,7 @@ class UserManagementIT {
 	private ObjectMapper objectMapper;
 
 	@Autowired
-	private UserClient userClient;
+	private UserCommandClient userCommandClient;
 
 	@Autowired
 	private JdbcTemplate jdbcTemplate;
@@ -157,6 +157,26 @@ class UserManagementIT {
 	}
 
 	@Test
+	void returnsCurrentUserProfileForAuthenticatedUser() throws Exception {
+		UserView user = createUser("profile@example.com", "Profile User", USER_PASSWORD, Role.USER, true);
+		String userAccessToken = read(login("profile@example.com", USER_PASSWORD).andReturn(), "$.data.accessToken");
+
+		mockMvc.perform(get("/api/v1/auth/me"))
+				.andExpect(status().isUnauthorized());
+
+		mockMvc.perform(get("/api/v1/auth/me")
+						.header(HttpHeaders.AUTHORIZATION, bearer(userAccessToken)))
+				.andExpect(status().isOk())
+				.andExpect(jsonPath("$.success").value(true))
+				.andExpect(jsonPath("$.message").value("Profile retrieved"))
+				.andExpect(jsonPath("$.data.id").value(user.id().toString()))
+				.andExpect(jsonPath("$.data.email").value("profile@example.com"))
+				.andExpect(jsonPath("$.data.fullName").value("Profile User"))
+				.andExpect(jsonPath("$.data.role").value("USER"))
+				.andExpect(jsonPath("$.data.active").value(true));
+	}
+
+	@Test
 	void adminCanCreateSearchAndSoftDeleteUsers() throws Exception {
 		createUser("admin@example.com", "Admin User", ADMIN_PASSWORD, Role.ADMIN, true);
 		String adminAccessToken = read(login("admin@example.com", ADMIN_PASSWORD).andReturn(), "$.data.accessToken");
@@ -211,7 +231,7 @@ class UserManagementIT {
 	}
 
 	private UserView createUser(String email, String fullName, String password, Role role, boolean active) {
-		return userClient.create(new CreateUserCommand(email, fullName, password, role, active));
+		return userCommandClient.create(new CreateUserCommand(email, fullName, password, role, active));
 	}
 
 	private String json(Object body) throws Exception {

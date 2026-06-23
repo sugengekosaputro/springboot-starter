@@ -22,7 +22,7 @@
 - All profiles use PostgreSQL, Flyway, and `spring.jpa.hibernate.ddl-auto: validate`.
 - Base `starter-app/src/main/resources/application.yaml` imports `optional:file:.env[.properties]`.
 - `.env` is for Spring Boot application runtime variables only, including `DB_*`, `TEST_DB_*`, and `APP_JWT_*`.
-- `.env.mcp` is for Codex/MCP credentials only, including `POSTGRES_URL`, `POSTMAN_API_KEY`, and external access tokens.
+- `.env.mcp` is for Codex/MCP credentials only, including `POSTGRES_URL` and external access tokens.
 - Keep Spring Boot profile activation explicit in the command or IDE. Do not put `SPRING_PROFILES_ACTIVE` or `spring.profiles.active` in `.env`.
 - `local` and `dev` may have localhost/default env fallbacks. `staging` and `prod` require external secrets for database and JWT secret values.
 - Keep safe non-secret defaults in base YAML only.

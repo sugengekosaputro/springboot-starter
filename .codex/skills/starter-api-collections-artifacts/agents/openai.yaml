@@ -1,0 +1,4 @@
+interface:
+  display_name: "API Collections Artifacts"
+  short_description: "Maintain local curl and Postman collection artifacts"
+  default_prompt: "Use $starter-api-collections-artifacts to update local curl and Postman import files under api-collections/ for changed API endpoints."

@@ -14,7 +14,7 @@ import org.springframework.stereotype.Component;
 import com.springboot.starter.auth.client.CurrentUser;
 import com.springboot.starter.auth.repository.RevokedAccessTokenJpaRepository;
 import com.springboot.starter.user.client.UserAuthView;
-import com.springboot.starter.user.client.UserClient;
+import com.springboot.starter.user.client.UserQueryClient;
 
 import lombok.RequiredArgsConstructor;
 
@@ -22,7 +22,7 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public class JwtCurrentUserAuthenticationConverter implements Converter<Jwt, UsernamePasswordAuthenticationToken> {
 
-	private final UserClient userClient;
+	private final UserQueryClient userQueryClient;
 	private final RevokedAccessTokenJpaRepository revokedAccessTokenRepository;
 
 	@Override
@@ -36,9 +36,9 @@ public class JwtCurrentUserAuthenticationConverter implements Converter<Jwt, Use
 		}
 
 		UUID publicId = parsePublicId(jwt.getSubject());
-		UserAuthView user = userClient.requireActiveUser(publicId);
-		Long tokenVersion = jwt.getClaim("token_version");
-		if (tokenVersion == null || tokenVersion.longValue() != user.tokenVersion()) {
+		UserAuthView user = userQueryClient.requireActiveUser(publicId);
+		long tokenVersion = readTokenVersion(jwt);
+		if (tokenVersion != user.tokenVersion()) {
 			throw new BadCredentialsException("JWT has been superseded");
 		}
 
@@ -54,12 +54,23 @@ public class JwtCurrentUserAuthenticationConverter implements Converter<Jwt, Use
 	}
 
 	private UUID parsePublicId(String subject) {
+		if (subject == null || subject.isBlank()) {
+			throw new BadCredentialsException("JWT subject is missing");
+		}
 		try {
 			return UUID.fromString(subject);
 		}
 		catch (IllegalArgumentException ex) {
 			throw new BadCredentialsException("JWT subject is invalid", ex);
 		}
+	}
+
+	private long readTokenVersion(Jwt jwt) {
+		Object tokenVersion = jwt.getClaim("token_version");
+		if (tokenVersion instanceof Number number) {
+			return number.longValue();
+		}
+		throw new BadCredentialsException("JWT token version is invalid");
 	}
 
 }
